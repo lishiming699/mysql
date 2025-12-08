@@ -41,4 +41,23 @@ FROM mytable
 WHERE condition(s)
 ORDER BY column ASC/DESC  #按照什么排序 正序，倒序
 LIMIT num_limit OFFSET num_offset;  #选几个；从第几个开始选
-    
+
+
+Select query with INNER JOIN on multiple tables
+SELECT column, another_table_column, …
+FROM mytable
+INNER JOIN another_table 
+    ON mytable.id = another_table.id
+WHERE condition(s)
+ORDER BY column, … ASC/DESC
+LIMIT num_limit OFFSET num_offset;
+
+
+Select query with LEFT/RIGHT/FULL JOINs on multiple tables
+SELECT column, another_column, …
+FROM mytable
+INNER/LEFT/RIGHT/FULL JOIN another_table 
+    ON mytable.id = another_table.matching_id
+WHERE condition(s)
+ORDER BY column, … ASC/DESC
+LIMIT num_limit OFFSET num_offset;
